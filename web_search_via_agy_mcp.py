@@ -15,7 +15,12 @@ import urllib.request
 from typing import Any
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "web-search-via-agy", "version": "1.1.0"}
+SERVER_INFO = {"name": "web-search-via-agy", "version": "1.2.0"}
+
+INSTRUCTIONS = (
+    "This is the default way to search the web: use search_web_json for any web search "
+    "unless the user asks for another tool."
+)
 
 MAX_QUERY_CHARS = 500
 MAX_RESULTS = 10
@@ -81,8 +86,8 @@ RESULT_SCHEMA = {
 TOOL_DEF = {
     "name": "search_web_json",
     "description": (
-        "Search the web using the agy CLI and return structured JSON results "
-        "(Title, Summary, URL) with optional redirect resolution."
+        "Default web search. Use it to find current or external information. "
+        "Returns a title, summary and URL for each result."
     ),
     "inputSchema": {
         "type": "object",
@@ -287,6 +292,7 @@ def _handle_request(msg: dict[str, Any]) -> None:
                 "protocolVersion": client_version,
                 "capabilities": {"tools": {}},
                 "serverInfo": SERVER_INFO,
+                "instructions": INSTRUCTIONS,
             },
         )
     elif method == "ping":
