@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "web-search-via-agy-mcp"
+version = "1.1.0"
+description = "MCP server that gives Claude web search through the Antigravity CLI (agy)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+web-search-via-agy-mcp = "web_search_via_agy_mcp:main"
+
+[tool.setuptools]
+py-modules = ["web_search_via_agy_mcp"]
