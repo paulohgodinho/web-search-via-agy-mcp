@@ -6,7 +6,7 @@ Requirements:
 
 - [Antigravity CLI](https://antigravity.google/docs/cli/reference) (`agy`), installed and signed in
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
-- Git, with access to this repository
+- Git
 
 Install globally (all your projects):
 
