@@ -28,6 +28,38 @@ To uninstall, use the scope you installed with:
 claude mcp remove web-search-via-agy --scope user
 ```
 
+### Using with Hermes
+
+Install in Hermes using the CLI:
+
+```bash
+hermes mcp add web-search-agy --command uvx --args --from git+https://github.com/paulohgodinho/web-search-via-agy-mcp web-search-via-agy-mcp
+```
+
+Verify the connection:
+
+```bash
+hermes mcp test web-search-agy
+```
+
+To make this your default web search tool, add the following to your `~/.hermes/SOUL.md` file:
+
+```markdown
+- **Web search:** Use agy MCP tool (`mcp__web_search_agy__search_web_json`) as primary search method. Fall back to built-in `web_search` only if agy is unavailable or errors.
+```
+
+Now every Hermes session will prefer the agy web search over the default backend. Use it naturally in chat:
+
+```
+Search for Rio de Janeiro using the agy web search MCP tool
+```
+
+To uninstall from Hermes:
+
+```bash
+hermes mcp remove web-search-agy
+```
+
 ## What it does
 
 Gives Claude web search through `agy`. Ask Claude to search with it, and it returns a list of results, each with a title, summary and URL.
